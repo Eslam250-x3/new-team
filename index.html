@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مجموعة أدوات المحتوى التعليمي</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e'
+                        },
+                        accent: {
+                            50: '#fef7ff',
+                            100: '#fdeeff',
+                            200: '#fce7ff',
+                            300: '#f9c7ff',
+                            400: '#f393ff',
+                            500: '#e879f9',
+                            600: '#d946ef',
+                            700: '#c026d3',
+                            800: '#a21caf',
+                            900: '#86198f'
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                        'bounce-slow': 'bounce 3s infinite',
+                        'slide-up': 'slideUp 0.5s ease-out',
+                        'scale-in': 'scaleIn 0.3s ease-out',
+                        'shimmer': 'shimmer 2.5s infinite'
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' }
+                        },
+                        glow: {
+                            '0%': { boxShadow: '0 0 20px rgba(14, 165, 233, 0.5)' },
+                            '100%': { boxShadow: '0 0 30px rgba(217, 70, 239, 0.8)' }
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(50px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' }
+                        },
+                        scaleIn: {
+                            '0%': { transform: 'scale(0.8)', opacity: '0' },
+                            '100%': { transform: 'scale(1)', opacity: '1' }
+                        },
+                        shimmer: {
+                            '0%': { backgroundPosition: '-200% 0' },
+                            '100%': { backgroundPosition: '200% 0' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+            min-height: 100vh;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+        ::-webkit-scrollbar-track {
+            background: linear-gradient(180deg, #1e293b 0%, #334155 100%);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #0ea5e9 0%, #d946ef 100%);
+            border-radius: 10px;
+            border: 2px solid #1e293b;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, #0284c7 0%, #c026d3 100%);
+        }
+
+        /* Animated background */
+        .bg-animated {
+            background: linear-gradient(-45deg, #0f172a, #1e293b, #334155, #475569);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Glowing text effect */
+        .text-glow {
+            text-shadow: 0 0 20px rgba(14, 165, 233, 0.5), 0 0 40px rgba(217, 70, 239, 0.3);
+        }
+
+        /* Card hover effects */
+        .tool-card {
+            background: linear-gradient(145deg, rgba(30, 41, 59, 0.8), rgba(51, 65, 85, 0.6));
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(14, 165, 233, 0.2);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tool-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(14, 165, 233, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .tool-card:hover::before {
+            left: 100%;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            border-color: rgba(217, 70, 239, 0.5);
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.3),
+                0 0 0 1px rgba(14, 165, 233, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        /* Icon animations */
+        .icon-container {
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.2), rgba(217, 70, 239, 0.2));
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .tool-card:hover .icon-container {
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.4), rgba(217, 70, 239, 0.4));
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        /* Button styles */
+        .btn-primary {
+            background: linear-gradient(135deg, #0ea5e9, #d946ef);
+            border: none;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(14, 165, 233, 0.3);
+        }
+
+        /* Modal styles */
+        .modal-backdrop {
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+        }
+
+        .modal-content {
+            background: linear-gradient(145deg, rgba(30, 41, 59, 0.95), rgba(51, 65, 85, 0.9));
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(14, 165, 233, 0.3);
+            box-shadow: 
+                0 25px 50px rgba(0, 0, 0, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        /* Floating elements */
+        .floating-element {
+            position: absolute;
+            opacity: 0.1;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .floating-element:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+        .floating-element:nth-child(2) { top: 20%; right: 20%; animation-delay: 2s; }
+        .floating-element:nth-child(3) { bottom: 30%; left: 15%; animation-delay: 4s; }
+        .floating-element:nth-child(4) { bottom: 10%; right: 10%; animation-delay: 6s; }
+
+        /* Particle effect */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: linear-gradient(45deg, #0ea5e9, #d946ef);
+            border-radius: 50%;
+            animation: particle-float 20s infinite linear;
+        }
+
+        @keyframes particle-float {
+            0% {
+                transform: translateY(100vh) translateX(0px);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-10px) translateX(100px);
+                opacity: 0;
+            }
+        }
+
+        /* Loading animation */
+        .loading-shimmer {
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite;
+        }
+
+        /* Stats counter animation */
+        @keyframes countUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .count-animation {
+            animation: countUp 0.8s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-animated text-slate-100 overflow-x-hidden">
+    
+    <!-- Floating background elements -->
+    <div class="fixed inset-0 pointer-events-none z-0">
+        <div class="floating-element">
+            <i class="fas fa-atom text-6xl text-primary-400"></i>
+        </div>
+        <div class="floating-element">
+            <i class="fas fa-brain text-5xl text-accent-400"></i>
+        </div>
+        <div class="floating-element">
+            <i class="fas fa-rocket text-7xl text-primary-300"></i>
+        </div>
+        <div class="floating-element">
+            <i class="fas fa-magic text-4xl text-accent-500"></i>
+        </div>
+    </div>
+
+    <!-- Particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Main Container -->
+    <div class="relative z-10 container mx-auto px-4 py-12 md:py-20">
+
+        <!-- Header Section -->
+        <header class="text-center mb-16 md:mb-24 animate-slide-up">
+            <div class="inline-block relative mb-8">
+                <div class="icon-container p-6 rounded-3xl shadow-2xl animate-bounce-slow">
+                    <i class="fas fa-graduation-cap text-6xl md:text-7xl text-transparent bg-clip-text bg-gradient-to-r from-primary-400 to-accent-500"></i>
+                </div>
+                <div class="absolute -top-2 -right-2 w-4 h-4 bg-accent-500 rounded-full animate-ping"></div>
+                <div class="absolute -bottom-2 -left-2 w-3 h-3 bg-primary-500 rounded-full animate-ping" style="animation-delay: 0.5s;"></div>
+            </div>
+            
+            <h1 class="text-5xl md:text-7xl font-black text-glow mb-6 leading-tight">
+                مجموعة 
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary-400 via-accent-500 to-primary-600 animate-glow">
+                    أدوات المحتوى
+                </span>
+                <br class="md:hidden">
+                التعليمي
+            </h1>
+            
+            <p class="max-w-4xl mx-auto text-xl md:text-2xl text-slate-300 leading-relaxed font-medium">
+                مجموعة متكاملة من الأدوات والاسكربتات المصممة بأحدث التقنيات لأتمتة وتبسيط 
+                عملية إنشاء وتطوير المحتوى التعليمي الرقمي بكفاءة عالية.
+            </p>
+            
+            <!-- Stats Section -->
+            <div class="mt-12 grid grid-cols-2 md:grid-cols-4 gap-6 max-w-3xl mx-auto">
+                <div class="text-center count-animation" style="animation-delay: 0.2s;">
+                    <div class="text-3xl font-bold text-primary-400 mb-1">8+</div>
+                    <div class="text-sm text-slate-400">أدوات متقدمة</div>
+                </div>
+                <div class="text-center count-animation" style="animation-delay: 0.4s;">
+                    <div class="text-3xl font-bold text-accent-400 mb-1">5</div>
+                    <div class="text-sm text-slate-400">تقنيات مختلفة</div>
+                </div>
+                <div class="text-center count-animation" style="animation-delay: 0.6s;">
+                    <div class="text-3xl font-bold text-primary-400 mb-1">100%</div>
+                    <div class="text-sm text-slate-400">مجاني ومفتوح</div>
+                </div>
+                <div class="text-center count-animation" style="animation-delay: 0.8s;">
+                    <div class="text-3xl font-bold text-accent-400 mb-1">AI</div>
+                    <div class="text-sm text-slate-400">مدعوم بالذكاء</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Tools Grid -->
+        <main id="tools-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+            <!-- Tool Cards will be injected here by JavaScript -->
+        </main>
+
+    </div>
+
+    <!-- Modal Structure -->
+    <div id="tool-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop hidden opacity-0 transition-all duration-300">
+        <div id="modal-content" class="modal-content w-full max-w-4xl max-h-[90vh] rounded-3xl shadow-2xl flex flex-col transform scale-95 transition-transform duration-300">
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between p-6 border-b border-slate-600/50">
+                <div class="flex items-center gap-4">
+                    <div id="modal-icon-container" class="icon-container p-4 rounded-2xl">
+                        <!-- Icon will be inserted here -->
+                    </div>
+                    <div>
+                        <h3 id="modal-title" class="text-2xl md:text-3xl font-bold text-slate-100"></h3>
+                        <p id="modal-category" class="text-primary-400 font-semibold text-lg"></p>
+                    </div>
+                </div>
+                <button id="close-modal" class="p-3 rounded-xl hover:bg-slate-700/50 transition-colors group">
+                    <i class="fas fa-times text-2xl text-slate-400 group-hover:text-slate-200"></i>
+                </button>
+            </div>
+            <!-- Modal Body -->
+            <div class="flex-1 overflow-y-auto p-6" id="modal-body">
+                <!-- Content will be injected here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Enhanced tools data with better icons and descriptions
+        const tools = [
+            {
+                icon: 'fas fa-magic',
+                title: 'محول الأسئلة الذكي',
+                category: 'تطبيق ويب',
+                description: 'أداة ذكاء اصطناعي متطورة تحول نصوص الأسئلة إلى ملفات JSON منظمة، مع تحليل تلقائي للأنواع ودعم كامل للغة العربية.',
+                color: 'from-blue-500 to-purple-600',
+                link: 'https://eslam250-x3.github.io/JSONS_whit_AI/',
+                repo: 'https://github.com/Eslam250-x3/JSONS_whit_AI/blob/main/index.html',
+                details: {
+                    uses: ['إعداد الاختبارات الإلكترونية', 'توليد أسئلة جديدة من محتوى موجود', 'تحليل جودة الأسئلة وتصنيفها', 'تصدير مجمع للمنصات التعليمية'],
+                    features: ['دعم AI متكامل (Gemini/OpenAI)', 'واجهة سهلة ومتجاوبة', 'معاينة حية وتفاعلية للأسئلة', 'دعم أنواع متعددة (MCQ, MRQ, ...)', 'تخصيص متقدم للغة واللهجة', 'تصدير مرن (JSON, ZIP, CSV)', 'دعم معادلات الرياضيات (LaTeX)'],
+                    smartSolutions: ['تحليل ذكي يكشف أنواع الأسئلة تلقائياً', 'تحسين النصوص غير المنظمة بالـ AI', 'توليد أسئلة من نص أو صورة', 'تحقق تلقائي من الأخطاء الشائعة', 'حفظ آلي للجلسة لتجنب فقدان العمل']
+                }
+            },
+            {
+                icon: 'fas fa-language',
+                title: 'مترجم الأسئلة المحترف',
+                category: 'تطبيق ويب',
+                description: 'ترجمة احترافية للأسئلة من الإنجليزية للعربية مع الحفاظ على المعادلات الرياضية والصور باستخدام نماذج AI متقدمة.',
+                color: 'from-green-500 to-blue-600',
+                link: 'https://eslam250-x3.github.io/JSON-TO-ARABic/',
+                repo: 'https://github.com/Eslam250-x3/JSON-TO-ARABic/blob/main/index.html',
+                details: {
+                    uses: ['ترجمة المحتوى التعليمي للمناهج العربية', 'توحيد المصطلحات التقنية والعلمية', 'تعديل وتحسين جودة الترجمة آلياً'],
+                    features: ['دعم متعدد لنماذج AI (Gemini, ChatGPT, Ollama)', 'محرر رياضي متكامل (MathLive)', 'دعم النصوص المختلطة (عربي/إنجليزي)', 'إدارة القواميس والمصطلحات المخصصة', 'معاينة الفروقات بين النص الأصلي والمترجم', 'محرر صور مدمج لتعديل النصوص'],
+                    smartSolutions: ['حماية العناصر (HTML/LaTeX) من الترجمة', 'معالجة ذكية للفراغات (Blanks) في الأسئلة', 'جلب مصطلحات معتمدة من Google Sheets', 'ذاكرة ترجمة (TM) لإعادة استخدام الترجمات']
+                }
+            },
+            {
+                icon: 'fas fa-presentation',
+                title: 'أداة تأليف السيشن',
+                category: 'اسكربت جوجل',
+                description: 'اسكربت متطور لـ Google Slides يقوم باستيراد المحتوى من ملفات HTML لإنشاء عروض تقديمية تفاعلية بشكل تلقائي.',
+                color: 'from-orange-500 to-red-600',
+                link: 'https://docs.google.com/presentation/d/1TqxPakR-Eo6oW9vQLhvEe4qgbURuFa1cvBKlr-aGQNc/edit',
+                repo: 'https://github.com/Eslam250-x3/authoring-tool',
+                details: {
+                    uses: ['إنشاء عروض تقديمية للدروس بسرعة', 'إعداد الواجبات والتقييمات التفاعلية', 'دمج محتوى من مصادر متعددة في عرض واحد'],
+                    features: ['استيراد من عدة ملفات HTML', 'واجهة معاينة تفاعلية مع سحب وإفلات', 'تحليل ذكي للمحتوى (عناوين، صور، أسئلة)', 'تخصيص موضع الشرائح (Live, Homework)', 'إدارة الصور من Google Drive', 'إحصائيات مفصلة عن الشرائح'],
+                    smartSolutions: ['ميزة "نقطة التفتيش" لتوزيع مواضع الأسئلة تلقائياً', 'الربط التلقائي ببنك الأسئلة للتحقق من المصدر', 'التحديث التلقائي للترتيب من Google Sheet']
+                }
+            },
+            {
+                icon: 'fas fa-video',
+                title: 'محول الحصص لسكريبت',
+                category: 'تطبيق مكتبي (Python)',
+                description: 'تطبيق مكتبي ذكي يحول الشرائح التعليمية إلى سيناريو قصصي وجذاب باللهجة المصرية، جاهز للتسجيل الصوتي.',
+                color: 'from-purple-500 to-pink-600',
+                link: 'https://github.com/Eslam250-x3/JSON_TO-SCRIPT',
+                repo: 'https://github.com/Eslam250-x3/JSON_TO-SCRIPT',
+                details: {
+                    uses: ['إنشاء سكريبتات للفيديوهات التعليمية', 'تحويل المحتوى الجاف إلى قصة جذابة', 'تجهيز النص للتعليق الصوتي'],
+                    features: ['واجهة رسومية سهلة الاستخدام (Tkinter)', 'تكامل مع GPT-4o للتحويل الإبداعي', 'هندسة أوامر متقدمة لشخصية "الراوي الخبير"', 'تصدير السكريبتات إلى ملف Word منظم', 'إنشاء درس نهائي مترابط بنقرة زر'],
+                    smartSolutions: ['ذاكرة سياقية تضمن استمرارية السرد بين الشرائح', 'استخدام الـ AI لمهمتين: الإنشاء والدمج النهائي', 'إعدادات قابلة للتخصيص لتناسب مواد مختلفة']
+                }
+            },
+            {
+                icon: 'fas fa-search',
+                title: 'مستخرج الأيديهات (IDs)',
+                category: 'تطبيق ويب',
+                description: 'صفحة ويب تفاعلية وسريعة لاستخراج الأرقام التعريفية (IDs) المكونة من 12 رقمًا من أي نص بسهولة ودقة عالية.',
+                color: 'from-teal-500 to-cyan-600',
+                link: 'https://eslam250-x3.github.io/eslame/',
+                repo: 'https://github.com/Eslam250-x3/eslame',
+                details: {
+                    uses: ['استخراج معرفات الأسئلة من النصوص', 'تنظيف البيانات من النصوص غير المهيكلة', 'تجهيز قوائم IDs للاستخدام في أدوات أخرى'],
+                    features: ['استخراج دقيق باستخدام Regular Expression', 'واجهة عصرية مع أدوات متعددة (نسخ، تصدير، تمييز)', 'عرض النتائج في بطاقات إحصائية وفردية', 'تصدير النتائج بصيغ (CSV, JSON, TXT)'],
+                    smartSolutions: ['سجل للعمليات السابقة لاستعادة النتائج', 'بحث سريع داخل الأرقام المستخرجة', 'وضع ليلي لراحة العين']
+                }
+            },
+            {
+                icon: 'fas fa-table',
+                title: 'فاحص المعرفات (ID Detector)',
+                category: 'اسكربت جوجل',
+                description: 'اسكربت متقدم لـ Google Sheets يقوم بالبحث والتحقق من استخدام IDs معينة عبر عدة ملفات وتقديم تقارير مفصلة.',
+                color: 'from-indigo-500 to-purple-600',
+                link: 'https://docs.google.com/spreadsheets/d/1IsGhpOHiMh-o0nlWy7T3rlumKaKYK0Sxv7UFVUNhfLc/edit',
+                repo: 'https://script.google.com/u/0/home/projects/1hW-rumj4cHF_ZlNnVNfFOuOn5iNX1LKO9PvARw6WeFOTVtevVE8Hbn-8/edit',
+                details: {
+                    uses: ['التحقق من تكرار الأسئلة في المناهج', 'تتبع استخدام الأسئلة عبر الحصص والواجبات', 'إعداد تقارير عن بنوك الأسئلة'],
+                    features: ['فحص شامل عبر 6 ملفات Google Sheets مختلفة', 'تقارير مفصلة تحدد مكان استخدام كل ID', 'أتمتة عالية مع تشغيل تلقائي عند التعديل', 'تنسيق احترافي ومنظم لجدول النتائج'],
+                    smartSolutions: ['تحسين الأداء عبر بناء "خرائط بحث" في الذاكرة', 'استخدام الكتابة الدفعية (Batch Writing) لتسريع العملية', 'تشغيل مؤجل لمنع التشغيل المتكرر أثناء اللصق']
+                }
+            },
+            {
+                icon: 'fas fa-sliders-h',
+                title: 'أدوات الشرائح المخصصة',
+                category: 'اسكربت جوجل',
+                description: 'اسكربت شامل يضيف أدوات متقدمة لـ Google Slides لإنشاء وتحليل وتكرار الشرائح بشكل آلي وفعال.',
+                color: 'from-red-500 to-orange-600',
+                link: 'https://docs.google.com/document/d/11PPwJ_Baxh9vZBAl7nTfk-574ORIP0Bhd2TkGKv3OQA/edit',
+                repo: 'https://docs.google.com/document/d/11PPwJ_Baxh9vZBAl7nTfk-574ORIP0Bhd2TkGKv3OQA/edit?tab=t.0',
+                details: {
+                    uses: ['بناء هيكل العروض التقديمية بسرعة', 'تحليل محتوى العروض واستخراج بياناتها', 'أتمتة المهام المتكررة في Google Slides'],
+                    features: ['إنشاء شرائح جديدة من قائمة IDs', 'تحليل شامل للشرائح وتصدير البيانات لـ Google Sheet', 'أداة لتكرار أي شريحة لعدد محدد من المرات', 'واجهة مستخدم منظمة في شريط جانبي'],
+                    smartSolutions: ['دعم صيغ متقدمة لتكرار الـ ID نفسه', 'تحليل ذكي للعناوين بناءً على حجم النص وموقعه', 'واجهة تدعم الوضع الليلي والنهاري']
+                }
+            },
+            {
+                icon: 'fas fa-broom',
+                title: 'منظف أسئلة الجيسون',
+                category: 'تطبيق ويب',
+                description: 'أداة ويب بسيطة وفعالة لتنظيف وتنسيق ملفات JSON التي تحتوي على أسئلة لضمان توافقها مع الأنظمة المختلفة.',
+                color: 'from-yellow-500 to-orange-600',
+                link: 'https://eslam250-x3.github.io/Jsons_clean/',
+                repo: 'https://github.com/Eslam250-x3/Jsons_clean',
+                details: {
+                    uses: ['معالجة ملفات JSON قبل رفعها للمنصات', 'إصلاح الأخطاء الشائعة في تنسيق الأسئلة', 'توحيد هيكل البيانات بين الملفات المختلفة'],
+                    features: ['واجهة بسيطة لرفع وتنظيف الملفات', 'معالجة تلقائية للمشاكل الشائعة', 'تنزيل الملف النظيف مباشرة'],
+                    smartSolutions: ['يركز على تنظيف أسئلة من نوع "String"', 'يضمن التوافق مع الأنظمة التي تتطلب هيكل JSON صارم']
+                }
+            }
+        ];
+
+        const toolsGrid = document.getElementById('tools-grid');
+        const modal = document.getElementById('tool-modal');
+        const closeModalBtn = document.getElementById('close-modal');
+
+        // Create particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 20 + 's';
+                particle.style.animationDuration = (Math.random() * 10 + 15) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Function to create a tool card
+        function createToolCard(tool, index) {
+            const card = document.createElement('div');
+            card.className = 'tool-card flex flex-col p-6 rounded-3xl shadow-2xl opacity-0 transform translate-y-8';
+            card.style.animationDelay = `${index * 0.1}s`;
+
+            card.innerHTML = `
+                <div class="flex-shrink-0 mb-6 flex justify-between items-start">
+                    <div class="icon-container p-4 rounded-2xl shadow-lg">
+                        <i class="${tool.icon} text-3xl text-transparent bg-clip-text bg-gradient-to-r ${tool.color}"></i>
+                    </div>
+                    <span class="text-xs font-bold bg-gradient-to-r ${tool.color} text-white px-3 py-1.5 rounded-full shadow-lg">
+                        ${tool.category}
+                    </span>
+                </div>
+                
+                <div class="flex-grow">
+                    <h3 class="text-xl font-bold text-slate-100 mb-3 leading-tight">${tool.title}</h3>
+                    <p class="text-slate-300 leading-relaxed text-sm mb-4">${tool.description}</p>
+                </div>
+                
+                <div class="mt-auto space-y-3">
+                    <button data-index="${index}" class="details-btn btn-primary w-full py-3 px-4 font-bold text-white rounded-xl shadow-lg transition-all duration-300 relative overflow-hidden">
+                        <span class="relative z-10 flex items-center justify-center gap-2">
+                            <i class="fas fa-info-circle"></i>
+                            عرض التفاصيل
+                        </span>
+                    </button>
+                    
+                    <div class="flex gap-2">
+                        <a href="${tool.link}" target="_blank" rel="noopener noreferrer" 
+                           class="flex-1 py-2 px-3 bg-slate-700/50 text-slate-300 rounded-xl text-center text-sm hover:bg-slate-600/50 transition-colors">
+                            <i class="fas fa-external-link-alt mr-1"></i>
+                            الأداة
+                        </a>
+                        <a href="${tool.repo}" target="_blank" rel="noopener noreferrer" 
+                           class="flex-1 py-2 px-3 bg-slate-700/50 text-slate-300 rounded-xl text-center text-sm hover:bg-slate-600/50 transition-colors">
+                            <i class="fab fa-github mr-1"></i>
+                            الكود
+                        </a>
+                    </div>
+                </div>
+            `;
+            return card;
+        }
+
+        // Function to populate and show the modal
+        function showModal(tool) {
+            document.getElementById('modal-icon-container').innerHTML = 
+                `<i class="${tool.icon} text-3xl text-transparent bg-clip-text bg-gradient-to-r ${tool.color}"></i>`;
+            document.getElementById('modal-title').textContent = tool.title;
+            document.getElementById('modal-category').textContent = tool.category;
+            
+            const modalBody = document.getElementById('modal-body');
+            modalBody.innerHTML = `
+                <div class="space-y-8">
+                    <div class="bg-gradient-to-r from-slate-800/50 to-slate-700/50 rounded-2xl p-6 border border-slate-600/30">
+                        <h4 class="text-xl font-bold text-primary-400 mb-4 flex items-center gap-3">
+                            <i class="fas fa-bullseye"></i>
+                            الاستخدامات الرئيسية
+                        </h4>
+                        <ul class="space-y-3">
+                            ${tool.details.uses.map(item => `
+                                <li class="flex items-start gap-3 text-slate-300">
+                                    <i class="fas fa-check-circle text-primary-500 mt-1 flex-shrink-0"></i>
+                                    <span>${item}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+
+                    <div class="bg-gradient-to-r from-slate-800/50 to-slate-700/50 rounded-2xl p-6 border border-slate-600/30">
+                        <h4 class="text-xl font-bold text-accent-400 mb-4 flex items-center gap-3">
+                            <i class="fas fa-star"></i>
+                            أبرز المميزات
+                        </h4>
+                        <ul class="space-y-3">
+                            ${tool.details.features.map(item => `
+                                <li class="flex items-start gap-3 text-slate-300">
+                                    <i class="fas fa-gem text-accent-500 mt-1 flex-shrink-0"></i>
+                                    <span>${item}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+
+                    <div class="bg-gradient-to-r from-slate-800/50 to-slate-700/50 rounded-2xl p-6 border border-slate-600/30">
+                        <h4 class="text-xl font-bold text-primary-300 mb-4 flex items-center gap-3">
+                            <i class="fas fa-brain"></i>
+                            الحلول الذكية
+                        </h4>
+                        <ul class="space-y-3">
+                            ${tool.details.smartSolutions.map(item => `
+                                <li class="flex items-start gap-3 text-slate-300">
+                                    <i class="fas fa-lightbulb text-yellow-500 mt-1 flex-shrink-0"></i>
+                                    <span>${item}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="mt-8 pt-6 border-t border-slate-600/50 flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="${tool.link}" target="_blank" rel="noopener noreferrer" 
+                       class="btn-primary inline-flex items-center justify-center px-6 py-3 font-bold text-white rounded-xl shadow-lg transition-all duration-300 relative overflow-hidden">
+                        <span class="relative z-10 flex items-center gap-2">
+                            <i class="fas fa-external-link-alt"></i>
+                            اذهب للأداة
+                        </span>
+                    </a>
+                    <a href="${tool.repo}" target="_blank" rel="noopener noreferrer" 
+                       class="inline-flex items-center justify-center px-6 py-3 font-semibold text-slate-300 bg-slate-700/50 rounded-xl transition-all duration-300 hover:bg-slate-600/50">
+                        <i class="fab fa-github ml-2"></i>
+                        عرض الكود المصدري
+                    </a>
+                </div>
+            `;
+
+            modal.classList.remove('hidden', 'opacity-0');
+            modal.querySelector('.modal-content').classList.remove('scale-95');
+            modal.querySelector('.modal-content').classList.add('scale-100');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Function to hide the modal
+        function hideModal() {
+            modal.classList.add('opacity-0');
+            modal.querySelector('.modal-content').classList.remove('scale-100');
+            modal.querySelector('.modal-content').classList.add('scale-95');
+            
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                document.body.style.overflow = '';
+            }, 300);
+        }
+
+        // Initialize the application
+        function init() {
+            createParticles();
+            
+            // Populate the grid with tool cards
+            tools.forEach((tool, index) => {
+                const card = createToolCard(tool, index);
+                toolsGrid.appendChild(card);
+            });
+
+            // Animate cards in
+            setTimeout(() => {
+                document.querySelectorAll('.tool-card').forEach((card, index) => {
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                        card.style.transition = 'all 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
+                    }, index * 100);
+                });
+            }, 500);
+        }
+
+        // Event Listeners
+        toolsGrid.addEventListener('click', (e) => {
+            const button = e.target.closest('.details-btn');
+            if (button) {
+                const toolIndex = button.dataset.index;
+                showModal(tools[toolIndex]);
+            }
+        });
+
+        closeModalBtn.addEventListener('click', hideModal);
+        
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                hideModal();
+            }
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                hideModal();
+            }
+        });
+
+        // Initialize the application
+        init();
+    </script>
+
+</body>
+</html>
